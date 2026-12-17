@@ -1,0 +1,121 @@
+{
+  "announcement": {
+    "enabled": true,
+    "linkHref": "#changelog",
+    "linkText": "查看更新日志",
+    "text": "全平台正式发布：全面兼容 macOS / Windows / Linux 三端，支持票据原件分屏核对与本地离线 AI"
+  },
+  "changelog": [
+    {
+      "date": "2026-12-18",
+      "highlights": [
+        "remove redundant top toolbar buttons and git commit message input",
+        "auto-generate single latest changelog entry from Git commits on release",
+        "hide redundant manual release link inputs and focus on one-click auto release",
+        "unify automatic semver bump (+Patch/+Minor/+Major) with GitHub Actions full-platform release",
+        "add official support email deskcraft.app@foxmail.com to website and About panel",
+        "remove absolute 100% claims and internal tech stack from public copy"
+      ],
+      "version": "v0.1.17"
+    }
+  ],
+  "faq": [
+    {
+      "a": "可以。DeskCraft 离线隐私版移除所有公网云端依赖，文档处理、OCR、财务票据识别、加密保险箱与本地 AI 均在本机运行，适合对数据保密要求较高的个人与财务、法务团队。",
+      "q": "DeskCraft 真的可以完全断网使用吗？"
+    },
+    {
+      "a": "原生支持 macOS（Apple Silicon）、Windows 10/11（x64）以及主流 Linux 发行版（Ubuntu / Debian / Fedora / Arch，提供 .deb 与 .AppImage 安装包）。",
+      "q": "支持哪些操作系统？"
+    },
+    {
+      "a": "直接点击本页顶部的对应系统下载按钮，或在本页下载区选择 macOS / Windows / Linux 对应安装包即可。",
+      "q": "如何获取最新版本安装包？"
+    }
+  ],
+  "features": [
+    {
+      "desc": "支持增值税专普票、银行回单、火车票、行程单等 6 大类票据批量识别导出 Excel，并支持左侧原件 PDF 与右侧表格联动高亮、重票预警与原位纠错。",
+      "tag": "财务与票据",
+      "title": "全场景票据提取与原件分屏核对"
+    },
+    {
+      "desc": "支持 @ 引用多页签文件进行跨表核对、汇总画图与文档问答；macOS 原生 MLX、Windows/Linux 无缝对接 Ollama，敏感数据绝不出本机。",
+      "tag": "本地 AI",
+      "title": "隐私优先的本地 AI 与多页签协作"
+    },
+    {
+      "desc": "合并拆分、旋转压缩、A4 多合一拼版、多图转 PDF（含 HEIC），搭配多页签工作台，秒开 PDF / Word / Excel / Markdown。",
+      "tag": "文档与 PDF",
+      "title": "一站式 PDF 工具与智能文档预览"
+    },
+    {
+      "desc": "全局快捷键区域截图、悬浮贴图、离线中英文 OCR 选字复制、滚动长截图与录屏，以及本地证件照换底排版。",
+      "tag": "视觉与效率",
+      "title": "截图贴图、离线 OCR 与证件照"
+    },
+    {
+      "desc": "兼容 LocalSend 协议的局域网极速传文件与剪贴板，悬浮文件暂存架、窗口分屏贴边、磁盘大文件扫描与安全缓存清理。",
+      "tag": "传输与系统",
+      "title": "局域网快传、文件暂存与系统清理"
+    },
+    {
+      "desc": "离线隐私版在发行构建期移除云端联网模块，内置高强度本地加密保险箱与纯离线授权，满足个人与团队对数据保密的严苛要求。",
+      "tag": "安全架构",
+      "title": "纯离线隐私版 · 敏感数据不离本机"
+    }
+  ],
+  "footer": {
+    "contactEmail": "deskcraft.app@foxmail.com",
+    "copyright": "© 2026 DeskCraft. 离线优先桌面效率与本地 AI 工作台。",
+    "githubUrl": ""
+  },
+  "hero": {
+    "badge": "离线优先 · 高隐私轻量桌面工作台",
+    "subtitle": "无需上传云端，零订阅捆绑。覆盖 PDF/Office 文档处理、财务票据智能提取与原件核对、截图 OCR 贴图、局域网快传与本地大模型助手，原生支持 macOS、Windows 与 Linux。",
+    "title": "把文档、票据与本地 AI\n装进一个轻量桌面工作台",
+    "trustPoints": [
+      "本地离线优先运算，财务与合同文件不离本机",
+      "原生轻量架构，低内存占用、流畅响应",
+      "macOS / Windows / Linux 全平台原生安装包"
+    ]
+  },
+  "release": {
+    "autoFetchGithubReleases": true,
+    "downloads": {
+      "linux": {
+        "arch": "Ubuntu / Debian (x64)",
+        "fileName": "DeskCraft_0.1.7_amd64.deb",
+        "format": ".deb",
+        "label": "Linux 版",
+        "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR",
+        "size": "32.8 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_amd64.deb"
+      },
+      "macos": {
+        "arch": "Apple Silicon (M1–M4)",
+        "fileName": "DeskCraft_0.1.7_aarch64.dmg",
+        "format": ".dmg",
+        "label": "macOS 版",
+        "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
+        "size": "29.9 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_aarch64.dmg"
+      },
+      "windows": {
+        "arch": "Windows 10 / 11 (x64)",
+        "fileName": "DeskCraft_0.1.7_x64-setup.exe",
+        "format": ".exe",
+        "label": "Windows 版",
+        "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
+        "size": "23.7 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_x64-setup.exe"
+      }
+    },
+    "releaseDate": "2026-12-18",
+    "releasePageUrl": "#download",
+    "version": "0.1.17"
+  },
+  "repo": "luguicheng/deskcraft-releases",
+  "siteName": "DeskCraft",
+  "siteUrl": "https://deskcraft-releases.pages.dev/"
+}

@@ -1,0 +1,128 @@
+{
+  "siteName": "DeskCraft",
+  "siteUrl": "https://luguicheng.github.io/deskcraft-releases/",
+  "repo": "luguicheng/deskcraft-releases",
+  "announcement": {
+    "enabled": true,
+    "text": "v0.1.16 正式发布：全面兼容 macOS / Windows / Linux 三端，支持票据原件分屏核对与本地离线 AI",
+    "linkText": "查看更新日志",
+    "linkHref": "#changelog"
+  },
+  "hero": {
+    "badge": "Rust + Tauri v2 · 纯离线隐私优先",
+    "title": "把文档、票据与本地 AI\n装进一个轻量桌面工作台",
+    "subtitle": "无需上传云端，零订阅捆绑。覆盖 PDF/Office 文档处理、财务票据 100% 提取与原件核对、截图 OCR 贴图、局域网快传与本地大模型助手，原生支持 macOS、Windows 与 Linux。",
+    "trustPoints": [
+      "100% 本地离线运算，财务与合同文件不离本机",
+      "Rust 原生内核，低内存占用、毫秒级响应",
+      "macOS / Windows / Linux 全平台原生安装包"
+    ]
+  },
+  "release": {
+    "version": "0.1.16",
+    "releaseDate": "2026-12-17",
+    "releasePageUrl": "https://github.com/luguicheng/deskcraft-releases/releases",
+    "autoFetchGithubReleases": true,
+    "downloads": {
+      "macos": {
+        "label": "macOS 版",
+        "arch": "Apple Silicon (M1–M4)",
+        "format": ".dmg / .app",
+        "fileName": "DeskCraft_0.1.16_aarch64.dmg",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/latest",
+        "size": "",
+        "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速"
+      },
+      "windows": {
+        "label": "Windows 版",
+        "arch": "Windows 10 / 11 (x64)",
+        "format": ".exe / .msi",
+        "fileName": "DeskCraft_0.1.16_x64-setup.exe",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/latest",
+        "size": "",
+        "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速"
+      },
+      "linux": {
+        "label": "Linux 版",
+        "arch": "Ubuntu / Debian / Fedora (x64)",
+        "format": ".deb / .AppImage",
+        "fileName": "deskcraft_0.1.16_amd64.deb",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/latest",
+        "size": "",
+        "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR"
+      }
+    }
+  },
+  "features": [
+    {
+      "tag": "财务与票据",
+      "title": "全场景票据提取与原件分屏核对",
+      "desc": "支持增值税专普票、银行回单、火车票、行程单等 6 大类票据批量识别导出 Excel，并支持左侧原件 PDF 与右侧表格联动高亮、重票预警与原位纠错。"
+    },
+    {
+      "tag": "本地 AI",
+      "title": "隐私优先的本地 AI 与多页签协作",
+      "desc": "支持 @ 引用多页签文件进行跨表核对、汇总画图与文档问答；macOS 原生 MLX、Windows/Linux 无缝对接 Ollama，敏感数据绝不出本机。"
+    },
+    {
+      "tag": "文档与 PDF",
+      "title": "一站式 PDF 工具与智能文档预览",
+      "desc": "合并拆分、旋转压缩、A4 多合一拼版、多图转 PDF（含 HEIC），搭配多页签工作台，秒开 PDF / Word / Excel / Markdown。"
+    },
+    {
+      "tag": "视觉与效率",
+      "title": "截图贴图、离线 OCR 与证件照",
+      "desc": "全局快捷键区域截图、悬浮贴图、离线中英文 OCR 选字复制、滚动长截图与录屏，以及本地证件照换底排版。"
+    },
+    {
+      "tag": "传输与系统",
+      "title": "局域网快传、文件暂存与系统清理",
+      "desc": "兼容 LocalSend 协议的局域网极速传文件与剪贴板，悬浮文件暂存架、窗口分屏贴边、磁盘大文件扫描与安全缓存清理。"
+    },
+    {
+      "tag": "安全架构",
+      "title": "纯离线隐私版 · 编译期零联网残留",
+      "desc": "离线隐私版在编译期彻底剔除所有云端代码并锁定 WebView CSP，提供 Argon2id + AES-256-GCM 加密保险箱与 Ed25519 纯离线许可。"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "v0.1.16",
+      "date": "2026-12-17",
+      "highlights": [
+        "全面兼容 Linux 系统（PDF 渲染、OCR、截图录屏、窗口管理、系统清理、桌面律动与 .deb / .AppImage 打包）",
+        "新增票据提取结果「对照原件」左右分屏核对、多票据页精准高亮框与原位纠错导出",
+        "AI 助手全面支持 @ 引用多页签多文件跨表对比、汇总与图表生成",
+        "升级 PDF 选字复制层对齐与 Ctrl/Cmd+F 页内高亮搜索定位"
+      ]
+    },
+    {
+      "version": "v0.1.15",
+      "date": "2026-12-12",
+      "highlights": [
+        "上线双版本架构：纯离线隐私版（零联网代码审计）与在线增强版",
+        "新增全局多页签文档预览工作台与智能状态栏",
+        "财务票据解析引擎新增 6 大类票据自修复规则与断点续提"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "DeskCraft 真的可以完全断网使用吗？",
+      "a": "可以。DeskCraft 离线隐私版在编译期剔除了所有公网云端代码，所有 PDF 处理、OCR、财务票据识别、加密保险箱与本地 AI 均在本机运行，适合对数据保密要求极高的个人与财务/法务团队。"
+    },
+    {
+      "q": "支持哪些操作系统？",
+      "a": "原生支持 macOS（Apple Silicon）、Windows 10/11（x64）以及主流 Linux 发行版（Ubuntu / Debian / Fedora / Arch，提供 .deb 与 .AppImage 安装包）。"
+    },
+    {
+      "q": "如何获取最新版本安装包？",
+      "a": "直接点击本页顶部的对应系统下载按钮，或在本页下载区选择 macOS / Windows / Linux 对应安装包即可。"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 DeskCraft. 离线优先桌面效率与本地 AI 工作台。",
+    "githubUrl": "",
+    "contactEmail": ""
+  }
+}

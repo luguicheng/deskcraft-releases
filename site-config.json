@@ -42,9 +42,9 @@
       "title": "隐私优先的本地 AI 与多页签协作"
     },
     {
-      "desc": "支持几十上百页长篇 PDF 纯离线高精度转为可编辑 Word（保留标题、段落与表格，零云端上传、不限页数），并内置合并拆分、A4 拼版、无损压缩与多图转 PDF。",
+      "desc": "支持长篇 PDF 纯离线高精度转为可编辑 Word（保留标题、段落与表格，零云端上传），并内置合并拆分、A4 拼版、无损压缩与多图转 PDF。",
       "tag": "文档与 PDF",
-      "title": "百页 PDF 纯离线转 Word 与全能 PDF 工具箱"
+      "title": "PDF 纯离线转 Word 与全能 PDF 工具箱"
     },
     {
       "desc": "全局快捷键区域截图、悬浮贴图、离线中英文 OCR 选字复制、滚动长截图与录屏，以及本地证件照换底排版。",
@@ -69,7 +69,7 @@
   },
   "hero": {
     "badge": "离线优先 · 高隐私轻量桌面工作台",
-    "subtitle": "无需上传云端，零订阅捆绑。覆盖上百页 PDF 离线转 Word、PDF/Office 处理、百张批量智能证件照、财务票据提取核对与本地大模型助手，原生支持 macOS、Windows 与 Linux。",
+    "subtitle": "无需上传云端，零订阅捆绑。覆盖 PDF 离线转 Word、PDF/Office 处理、批量智能证件照、财务票据提取核对与本地大模型助手，原生支持 macOS、Windows 与 Linux。",
     "title": "把文档、票据与本地 AI\n装进一个轻量桌面工作台",
     "trustPoints": [
       "本地离线优先运算，财务与合同文件不离本机",
@@ -115,17 +115,17 @@
   "repo": "luguicheng/deskcraft-releases",
   "showcase": [
     {
-      "badge": "百页 PDF 转 Word",
-      "desc": "支持几十上百页 PDF 纯离线高精度转为可编辑 Word (.docx)，自动保留标题层级与表格；内置专业公文/立项模板库、一键排版与多页签对照，隐私文件绝不上传云端。",
+      "badge": "PDF 离线转 Word",
+      "desc": "支持 PDF 纯离线高精度转为可编辑 Word (.docx)，自动保留标题层级与表格；内置专业公文/立项模板库、一键排版与多页签对照，隐私文件绝不上传云端。",
       "highlights": [
-        "上百页 PDF 离线无损转 Word（不限页数）",
+        "PDF 离线高精度转 Word",
         "专业模板库与一键排版",
         "自动同步 .docx 与导出 PDF"
       ],
       "id": "docs",
       "image": "./screenshots/docs.png",
       "label": "智能文档 · PDF转Word",
-      "title": "智能文档工作台 · 百页 PDF 离线转 Word 与排版"
+      "title": "智能文档工作台 · PDF 离线转 Word 与排版"
     },
     {
       "badge": "零上传处理",

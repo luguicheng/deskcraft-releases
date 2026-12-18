@@ -181,7 +181,7 @@
     section.classList.remove("hidden");
 
     const tabsEl = document.getElementById("showcase-tabs");
-    const imgEl = document.getElementById("showcase-img");
+    const stackEl = document.getElementById("showcase-img-stack");
     const winTitleEl = document.getElementById("showcase-window-title");
     const winBadgeEl = document.getElementById("showcase-window-badge");
     const titleEl = document.getElementById("showcase-title");
@@ -191,6 +191,24 @@
     const lbImg = document.getElementById("lightbox-img");
     const lbCaption = document.getElementById("lightbox-caption");
 
+    // Pre-mount & eagerly preload all showcase images ONCE in parallel so switching tabs is 0ms instant
+    if (stackEl && stackEl.dataset.mounted !== "1") {
+      stackEl.dataset.mounted = "1";
+      stackEl.innerHTML = items
+        .map(
+          (item, i) => `
+          <img
+            src="${escapeHtml(item.image)}"
+            alt="${escapeHtml(item.title || item.label || "DeskCraft 界面预览")}"
+            class="${i === activeShowcaseIdx ? "active" : ""}"
+            decoding="async"
+            loading="eager"
+          />
+        `
+        )
+        .join("");
+    }
+
     function selectItem(idx) {
       activeShowcaseIdx = Math.max(0, Math.min(idx, items.length - 1));
       const cur = items[activeShowcaseIdx];
@@ -198,8 +216,11 @@
         btn.classList.toggle("active", i === activeShowcaseIdx);
         btn.setAttribute("aria-selected", i === activeShowcaseIdx ? "true" : "false");
       });
-      imgEl.src = cur.image;
-      imgEl.alt = cur.title || cur.label || "DeskCraft 界面预览";
+      if (stackEl) {
+        stackEl.querySelectorAll("img").forEach((img, i) => {
+          img.classList.toggle("active", i === activeShowcaseIdx);
+        });
+      }
       winTitleEl.textContent = `DeskCraft — ${cur.label || ""}`;
       winBadgeEl.textContent = cur.badge || "";
       winBadgeEl.classList.toggle("hidden", !cur.badge);

@@ -9,7 +9,7 @@
       content="DeskCraft 是一款纯离线、高隐私、低内存占用的跨平台桌面文档、财务票据与本地 AI 工作台，支持 macOS、Windows 与 Linux。"
     />
     <link rel="icon" type="image/png" href="./favicon.png" />
-    <link rel="stylesheet" href="./styles.css?v=2" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
   </head>
   <body>
     <div id="announcement-bar" class="announcement-bar hidden">
@@ -70,7 +70,9 @@
               <span id="showcase-window-badge" class="window-badge"></span>
             </div>
             <div class="showcase-media-wrap" id="showcase-zoom-trigger" title="点击放大查看高清原图">
-              <img id="showcase-img" src="./screenshots/docs.jpg" alt="DeskCraft 核心功能界面预览" loading="eager" />
+              <div id="showcase-img-stack" class="showcase-img-stack">
+                <img src="./screenshots/docs.jpg" alt="DeskCraft 核心功能界面预览" class="active" decoding="async" loading="eager" />
+              </div>
               <span class="showcase-zoom-hint">点击放大</span>
             </div>
             <div class="showcase-caption">
@@ -142,7 +144,7 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=5" defer></script>
+    <script src="./app.js?v=6" defer></script>
     <!-- Cloudflare Web Analytics -->
     <script
       defer

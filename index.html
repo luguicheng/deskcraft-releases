@@ -9,7 +9,7 @@
       content="DeskCraft 是一款纯离线、高隐私、低内存占用的跨平台桌面文档、财务票据与本地 AI 工作台，支持 macOS、Windows 与 Linux。"
     />
     <link rel="icon" type="image/png" href="./favicon.png" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
     <div id="announcement-bar" class="announcement-bar hidden">
@@ -27,6 +27,7 @@
           <span id="nav-version-badge" class="version-pill">v0.1.16</span>
         </a>
         <nav class="nav-links">
+          <a href="#showcase">界面预览</a>
           <a href="#features">核心功能</a>
           <a href="#download">下载安装</a>
           <a href="#changelog">更新日志</a>
@@ -52,6 +53,42 @@
           <ul id="hero-trust-list" class="trust-list"></ul>
         </div>
       </section>
+
+      <section id="showcase" class="section showcase-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>直观感受原生桌面体验</h2>
+            <p class="section-sub">点击下方模块切换真实应用界面，所有功能均已开放并支持三端离线运行</p>
+          </div>
+          <div id="showcase-tabs" class="showcase-tabs" role="tablist"></div>
+          <div class="showcase-stage">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div id="showcase-window-title" class="window-title">DeskCraft</div>
+              <span id="showcase-window-badge" class="window-badge"></span>
+            </div>
+            <div class="showcase-media-wrap" id="showcase-zoom-trigger" title="点击放大查看高清原图">
+              <img id="showcase-img" src="./screenshots/docs.jpg" alt="DeskCraft 核心功能界面预览" loading="eager" />
+              <span class="showcase-zoom-hint">点击放大</span>
+            </div>
+            <div class="showcase-caption">
+              <div class="showcase-caption-text">
+                <h3 id="showcase-title"></h3>
+                <p id="showcase-desc"></p>
+              </div>
+              <ul id="showcase-highlights" class="showcase-highlights"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+        <img id="lightbox-img" src="" alt="高清大图预览" />
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+      </div>
 
       <section id="download" class="section section-alt">
         <div class="container">
@@ -105,7 +142,7 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=4" defer></script>
+    <script src="./app.js?v=5" defer></script>
     <!-- Cloudflare Web Analytics -->
     <script
       defer

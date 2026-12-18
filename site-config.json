@@ -116,6 +116,86 @@
     "version": "0.1.17"
   },
   "repo": "luguicheng/deskcraft-releases",
+  "showcase": [
+    {
+      "badge": "离线富文本",
+      "desc": "内置专业立项/纪要模板库、大纲导航、一键排版与多页签对照，编辑即自动同步本地 .docx，隐私文件不离本机。",
+      "highlights": [
+        "专业模板库与一键排版",
+        "自动同步本地 .docx",
+        "多页签对照与导出 PDF"
+      ],
+      "id": "docs",
+      "image": "./screenshots/docs.jpg",
+      "label": "智能文档",
+      "title": "智能文档工作台 · 排版与模板"
+    },
+    {
+      "badge": "零上传处理",
+      "desc": "支持多份 PDF 拖放合并、拆分提取、A4 二合一/四合一拼版、旋转、无损压缩与多图转 PDF，实时预览不破坏原文件。",
+      "highlights": [
+        "合并 / 拆分 / A4 多合一拼版",
+        "旋转与无损体积压缩",
+        "多图与 HEIC 一键转 PDF"
+      ],
+      "id": "pdf",
+      "image": "./screenshots/pdf.jpg",
+      "label": "PDF 工具",
+      "title": "PDF 全能工具箱 · 合并拆分与拼版"
+    },
+    {
+      "badge": "离线识别",
+      "desc": "支持区域截图、滚动长截图、桌面悬浮贴图、离线中英文 OCR 选字复制，以及老照片修复、拍纸变扫描件与智能打码。",
+      "highlights": [
+        "区域 / 滚动长截图与桌面贴图",
+        "纯离线中英文 OCR 识别",
+        "拍纸变扫描件与敏感打码"
+      ],
+      "id": "capture",
+      "image": "./screenshots/capture.jpg",
+      "label": "截图与 OCR",
+      "title": "截图贴图、离线 OCR 与智能修图"
+    },
+    {
+      "badge": "局域网极速",
+      "desc": "同一局域网下手机/电脑免安装浏览器扫码即传，支持共享文件夹协同、协作群组隔离与点对点极速快传。",
+      "highlights": [
+        "手机扫码免装 App 访问",
+        "点对点极速大文件快传",
+        "协同群组权限隔离"
+      ],
+      "id": "lansend",
+      "image": "./screenshots/lansend.jpg",
+      "label": "局域网共享",
+      "title": "局域网快传与文件夹协作共享"
+    },
+    {
+      "badge": "安全释放",
+      "desc": "综合系统健康度评分，一键扫描白名单开发缓存与遗留大体积安装包，支持一键安全优化释放与持续防休眠。",
+      "highlights": [
+        "0–100 系统健康度评分",
+        "白名单缓存与大文件一键释放",
+        "防休眠与本应用资源监控"
+      ],
+      "id": "sysguard-smart",
+      "image": "./screenshots/sysguard-smart.jpg",
+      "label": "系统优化",
+      "title": "系统优化 · 一键智能体检与清理"
+    },
+    {
+      "badge": "三端硬件检测",
+      "desc": "全面检测设备型号、处理器核心主频、物理内存、显卡与显示器分辨率、SSD/HDD 存储卷及电池健康循环，支持一键复制配置单。",
+      "highlights": [
+        "CPU / 内存 / 显卡 / 显示器全检",
+        "电池循环与健康度评估",
+        "一键复制标准硬件配置单"
+      ],
+      "id": "sysguard-hardware",
+      "image": "./screenshots/sysguard-hardware.jpg",
+      "label": "硬件检测",
+      "title": "全平台硬件检测 · 一键导出配置单"
+    }
+  ],
   "siteName": "DeskCraft",
   "siteUrl": "https://deskcraft-releases.pages.dev/"
 }

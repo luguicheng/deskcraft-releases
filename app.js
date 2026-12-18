@@ -163,6 +163,93 @@
       emailEl.textContent = footer.contactEmail;
       emailEl.classList.remove("hidden");
     }
+
+    renderShowcase(cfg);
+  }
+
+  let showcaseBound = false;
+  let activeShowcaseIdx = 0;
+
+  function renderShowcase(cfg) {
+    const items = Array.isArray(cfg.showcase) ? cfg.showcase : [];
+    const section = document.getElementById("showcase");
+    if (!section) return;
+    if (!items.length) {
+      section.classList.add("hidden");
+      return;
+    }
+    section.classList.remove("hidden");
+
+    const tabsEl = document.getElementById("showcase-tabs");
+    const imgEl = document.getElementById("showcase-img");
+    const winTitleEl = document.getElementById("showcase-window-title");
+    const winBadgeEl = document.getElementById("showcase-window-badge");
+    const titleEl = document.getElementById("showcase-title");
+    const descEl = document.getElementById("showcase-desc");
+    const hiEl = document.getElementById("showcase-highlights");
+    const lightbox = document.getElementById("lightbox-modal");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCaption = document.getElementById("lightbox-caption");
+
+    function selectItem(idx) {
+      activeShowcaseIdx = Math.max(0, Math.min(idx, items.length - 1));
+      const cur = items[activeShowcaseIdx];
+      tabsEl.querySelectorAll(".showcase-tab").forEach((btn, i) => {
+        btn.classList.toggle("active", i === activeShowcaseIdx);
+        btn.setAttribute("aria-selected", i === activeShowcaseIdx ? "true" : "false");
+      });
+      imgEl.src = cur.image;
+      imgEl.alt = cur.title || cur.label || "DeskCraft 界面预览";
+      winTitleEl.textContent = `DeskCraft — ${cur.label || ""}`;
+      winBadgeEl.textContent = cur.badge || "";
+      winBadgeEl.classList.toggle("hidden", !cur.badge);
+      titleEl.textContent = cur.title || cur.label || "";
+      descEl.textContent = cur.desc || "";
+      hiEl.innerHTML = (cur.highlights || [])
+        .map((h) => `<li>${escapeHtml(h)}</li>`)
+        .join("");
+    }
+
+    tabsEl.innerHTML = items
+      .map(
+        (item, i) => `
+        <button type="button" class="showcase-tab ${i === activeShowcaseIdx ? "active" : ""}" role="tab" data-idx="${i}">
+          ${escapeHtml(item.label)}
+        </button>
+      `
+      )
+      .join("");
+
+    tabsEl.querySelectorAll(".showcase-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectItem(Number(btn.getAttribute("data-idx") || 0));
+      });
+    });
+
+    selectItem(activeShowcaseIdx);
+
+    if (!showcaseBound && lightbox) {
+      showcaseBound = true;
+      const trigger = document.getElementById("showcase-zoom-trigger");
+      const closeBtn = document.getElementById("lightbox-close");
+      const closeLb = () => lightbox.classList.add("hidden");
+
+      trigger &&
+        trigger.addEventListener("click", () => {
+          const cur = items[activeShowcaseIdx];
+          if (!cur) return;
+          lbImg.src = cur.image;
+          lbCaption.textContent = `${cur.title || cur.label} — ${cur.desc || ""}`;
+          lightbox.classList.remove("hidden");
+        });
+      closeBtn && closeBtn.addEventListener("click", closeLb);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLb();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLb();
+      });
+    }
   }
 
   async function enrichFromGithubReleases(cfg, visitorOs) {

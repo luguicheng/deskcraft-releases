@@ -99,7 +99,7 @@
         "label": "macOS 版",
         "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
         "size": "29.9 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.19/DeskCraft_0.1.19_aarch64.dmg"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.19-build-12/DeskCraft_0.1.19_aarch64.dmg"
       },
       "windows": {
         "arch": "Windows 10 / 11 (x64)",

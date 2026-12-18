@@ -168,20 +168,43 @@
   async function enrichFromGithubReleases(cfg, visitorOs) {
     if (!cfg.repo || !cfg.release || !cfg.release.autoFetchGithubReleases) return;
     try {
-      const resp = await fetch(`https://api.github.com/repos/${cfg.repo}/releases/latest`, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-      if (!resp.ok) return;
-      const latest = await resp.json();
+      const host = (window.location && window.location.hostname) || "";
+      const useEdgeApi =
+        host.endsWith(".pages.dev") ||
+        (host && host !== "localhost" && host !== "127.0.0.1" && !host.endsWith(".github.io"));
+
+      let latest = null;
+      if (useEdgeApi) {
+        const edgeResp = await fetch("/api/stats");
+        if (edgeResp.ok) {
+          const list = await edgeResp.json();
+          if (Array.isArray(list) && list.length > 0) {
+            latest = list.find((r) => !r.draft && !r.prerelease) || list[0];
+          }
+        }
+      }
+      if (!latest) {
+        const resp = await fetch(`https://api.github.com/repos/${cfg.repo}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!resp.ok) return;
+        latest = await resp.json();
+      }
       const assets = Array.isArray(latest.assets) ? latest.assets : [];
       if (!assets.length) return;
 
-      const pickAsset = (exts) =>
-        assets.find((a) => {
-          const n = String(a.name || "").toLowerCase();
-          if (n.startsWith("linuxdeploy")) return false;
-          return exts.some((ext) => n.endsWith(ext));
-        });
+      // Respect extension priority order (e.g. .deb before .appimage, -setup.exe before .msi)
+      const pickAsset = (exts) => {
+        for (const ext of exts) {
+          const hit = assets.find((a) => {
+            const n = String(a.name || "").toLowerCase();
+            if (n.startsWith("linuxdeploy")) return false;
+            return n.endsWith(ext);
+          });
+          if (hit) return hit;
+        }
+        return null;
+      };
 
       const macAsset = pickAsset([".dmg", ".app.zip"]);
       const winAsset = pickAsset(["-setup.exe", ".exe", ".msi"]);

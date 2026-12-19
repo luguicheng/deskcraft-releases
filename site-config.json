@@ -82,12 +82,12 @@
     "downloads": {
       "linux": {
         "arch": "Ubuntu / Debian (x64)",
-        "fileName": "DeskCraft_0.1.7_amd64.deb",
+        "fileName": "DeskCraft_0.1.21_amd64.deb",
         "format": ".deb",
         "label": "Linux 版",
         "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR",
-        "size": "32.8 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_amd64.deb"
+        "size": "32.9 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.21/DeskCraft_0.1.21_amd64.deb"
       },
       "macos": {
         "arch": "Apple Silicon (M1–M4)",

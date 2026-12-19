@@ -100,12 +100,12 @@
       },
       "windows": {
         "arch": "Windows 10 / 11 (x64)",
-        "fileName": "DeskCraft_0.1.20_x64-setup.exe",
+        "fileName": "DeskCraft_0.1.21_x64-setup.exe",
         "format": ".exe",
         "label": "Windows 版",
         "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
         "size": "23.7 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.20/DeskCraft_0.1.20_x64-setup.exe"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.21/DeskCraft_0.1.21_x64-setup.exe"
       }
     },
     "releaseDate": "2026-12-19",

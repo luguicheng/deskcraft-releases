@@ -7,7 +7,7 @@
   },
   "changelog": [
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "highlights": [
         "add rebuild-current-version button to retry failed builds without bumping version",
         "eliminate cold-start white screen and refine Windows/Linux typography & scaling",
@@ -91,12 +91,12 @@
       },
       "macos": {
         "arch": "Apple Silicon (M1–M4)",
-        "fileName": "DeskCraft_0.1.7_aarch64.dmg",
+        "fileName": "DeskCraft_0.1.20_aarch64.dmg",
         "format": ".dmg",
         "label": "macOS 版",
         "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
-        "size": "29.9 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_aarch64.dmg"
+        "size": "30.0 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.20/DeskCraft_0.1.20_aarch64.dmg"
       },
       "windows": {
         "arch": "Windows 10 / 11 (x64)",
@@ -108,7 +108,7 @@
         "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.16-build-7/DeskCraft_0.1.7_x64-setup.exe"
       }
     },
-    "releaseDate": "2026-12-18",
+    "releaseDate": "2026-12-19",
     "releasePageUrl": "#download",
     "version": "0.1.20"
   },

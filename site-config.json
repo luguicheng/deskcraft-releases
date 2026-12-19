@@ -13,7 +13,7 @@
         "eliminate cold-start white screen and refine Windows/Linux typography & scaling",
         "add interactive core feature screenshot showcase with lightbox (production features only)"
       ],
-      "version": "v0.1.22"
+      "version": "v0.1.23"
     }
   ],
   "faq": [
@@ -82,35 +82,35 @@
     "downloads": {
       "linux": {
         "arch": "Ubuntu / Debian (x64)",
-        "fileName": "DeskCraft_0.1.22_amd64.deb",
+        "fileName": "DeskCraft_0.1.23_amd64.deb",
         "format": ".deb",
         "label": "Linux 版",
         "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR",
         "size": "32.9 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.22/DeskCraft_0.1.22_amd64.deb"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_amd64.deb"
       },
       "macos": {
         "arch": "Apple Silicon (M1–M4)",
-        "fileName": "DeskCraft_0.1.22_aarch64.dmg",
+        "fileName": "DeskCraft_0.1.23_aarch64.dmg",
         "format": ".dmg",
         "label": "macOS 版",
         "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
         "size": "30.0 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.22/DeskCraft_0.1.22_aarch64.dmg"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_aarch64.dmg"
       },
       "windows": {
         "arch": "Windows 10 / 11 (x64)",
-        "fileName": "DeskCraft_0.1.22_x64-setup.exe",
+        "fileName": "DeskCraft_0.1.23_x64-setup.exe",
         "format": ".exe",
         "label": "Windows 版",
         "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
         "size": "23.7 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.22/DeskCraft_0.1.22_x64-setup.exe"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_x64-setup.exe"
       }
     },
     "releaseDate": "2026-12-19",
     "releasePageUrl": "#download",
-    "version": "0.1.22"
+    "version": "0.1.23"
   },
   "repo": "luguicheng/deskcraft-releases",
   "showcase": [

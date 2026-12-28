@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#bg2)"/>
+  <!-- Shoulders -->
+  <path d="M20 118C24 91 41 81 60 81C79 81 96 91 100 118" fill="#1E293B"/>
+  <path d="M50 81L60 94L70 81" fill="#F8FAFC"/>
+  <!-- Neck -->
+  <rect x="52" y="68" width="16" height="17" rx="7" fill="#F7C9A3"/>
+  <!-- Ears -->
+  <circle cx="38" cy="55" r="5" fill="#F7C9A3"/>
+  <circle cx="82" cy="55" r="5" fill="#F7C9A3"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="54" rx="22" ry="24" fill="#FBD8B8"/>
+  <!-- Short Hair -->
+  <path d="M37 49C37 31 48 23 61 23C75 23 84 32 83 49C79 40 72 36 60 36C49 36 42 40 37 49Z" fill="#334155"/>
+  <!-- Glasses -->
+  <rect x="43" y="49" width="14" height="11" rx="4.5" stroke="#0F172A" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="63" y="49" width="14" height="11" rx="4.5" stroke="#0F172A" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.35"/>
+  <line x1="57" y1="54.5" x2="63" y2="54.5" stroke="#0F172A" stroke-width="2.2"/>
+  <!-- Eyes -->
+  <circle cx="50" cy="54.5" r="2.2" fill="#0F172A"/>
+  <circle cx="70" cy="54.5" r="2.2" fill="#0F172A"/>
+  <!-- Smile -->
+  <path d="M54 65C57 67.5 63 67.5 66 65" stroke="#9A3412" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

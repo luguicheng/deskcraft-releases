@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keva 科瓦工作台 — 离线优先桌面效率与本地 AI 工作台</title>
+    <meta
+      name="description"
+      content="Keva 是一款纯离线、高隐私、低内存占用的跨平台桌面文档、表格、PDF 与本地 AI 工作台，支持 macOS、Windows 与 Linux。"
+    />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <div id="announcement-bar" class="announcement-bar hidden">
+      <div class="container announcement-inner">
+        <span id="announcement-text"></span>
+        <a id="announcement-link" href="#changelog"></a>
+      </div>
+    </div>
+
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <img src="./favicon.png" alt="Keva" class="brand-logo" />
+          <span id="nav-brand-name" class="brand-name">Keva</span>
+          <span id="nav-version-badge" class="version-pill">v0.1.23</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#showcase">界面预览</a>
+          <a href="#features">核心功能</a>
+          <a href="#download">下载安装</a>
+          <a href="#changelog">更新日志</a>
+          <a href="#faq">常见问题</a>
+          <a href="#community">限免与赞助</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div id="hero-badge" class="hero-badge">离线优先 · 高隐私轻量桌面工作台</div>
+          <h1 id="hero-title" class="hero-title">把文档、票据与本地 AI<br />装进一个轻量桌面工作台</h1>
+          <p id="hero-subtitle" class="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a id="hero-primary-dl" href="#download" class="btn btn-primary">
+              <span id="hero-primary-dl-label">下载 Keva</span>
+              <span id="hero-primary-dl-meta" class="btn-meta"></span>
+            </a>
+          </div>
+
+          <ul id="hero-trust-list" class="trust-list"></ul>
+        </div>
+      </section>
+
+      <section id="showcase" class="section showcase-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>直观感受原生桌面体验</h2>
+            <p class="section-sub">点击下方模块切换真实应用界面，所有功能均已开放并支持三端离线运行</p>
+          </div>
+          <div id="showcase-tabs" class="showcase-tabs" role="tablist"></div>
+          <div class="showcase-stage">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div id="showcase-window-title" class="window-title">Keva</div>
+              <span id="showcase-window-badge" class="window-badge"></span>
+            </div>
+            <div class="showcase-media-wrap" id="showcase-zoom-trigger" title="点击放大查看高清原图">
+              <div id="showcase-img-stack" class="showcase-img-stack">
+                <img src="./screenshots/docs.png?v=2" alt="Keva 核心功能界面预览" class="active" decoding="async" loading="eager" />
+              </div>
+              <span class="showcase-zoom-hint">点击放大</span>
+            </div>
+            <div class="showcase-caption">
+              <div class="showcase-caption-text">
+                <h3 id="showcase-title"></h3>
+                <p id="showcase-desc"></p>
+              </div>
+              <ul id="showcase-highlights" class="showcase-highlights"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+        <img id="lightbox-img" src="" alt="高清大图预览" />
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+      </div>
+
+      <section id="download" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>全平台原生安装包下载</h2>
+            <p id="release-meta" class="section-sub">当前版本 v0.1.23</p>
+          </div>
+          <div id="download-grid" class="download-grid"></div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>为真实办公与隐私场景而生</h2>
+            <p class="section-sub">一站式轻量桌面工作台，一个应用替代十余款零散工具</p>
+          </div>
+          <div id="features-grid" class="features-grid"></div>
+        </div>
+      </section>
+
+      <section id="changelog" class="section section-alt">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <h2>更新日志</h2>
+            <p class="section-sub">持续迭代，保持轻量与稳定</p>
+          </div>
+          <div id="changelog-list" class="changelog-list"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <h2>常见问题</h2>
+          </div>
+          <div id="faq-list" class="faq-list"></div>
+        </div>
+      </section>
+
+      <section id="community" class="section section-alt community-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>内测限免领码 · 反馈与赞赏支持</h2>
+            <p class="section-sub">关注抖音免费领取 1 年完整离线授权码；遇到任何问题欢迎登记反馈，也感谢每一位请作者喝咖啡的朋友</p>
+          </div>
+
+          <div class="community-grid">
+            <!-- Douyin Free 1-Year Promo & Bug Feedback Card -->
+            <article class="community-card community-card-douyin">
+              <div class="community-card-body">
+                <span class="community-badge community-badge-emerald">内测限免 · 免费领 1 年授权</span>
+                <h3 id="community-douyin-title">抖音关注 @Keva 科瓦工作台</h3>
+                <p class="community-desc">
+                  产品正处于内测完善期，暂不商业售卖。扫码关注官方抖音号，私信发送口令「<strong id="community-douyin-keyword">科瓦</strong>」即可免费获赠 1 年完整离线授权码。
+                </p>
+                <div class="community-meta-row">
+                  <span class="community-handle-pill">抖音号：<code id="community-douyin-handle">keva.app</code></span>
+                  <button id="community-copy-handle" type="button" class="community-ghost-btn">复制抖音号</button>
+                </div>
+                <div class="community-actions">
+                  <a
+                    id="community-bug-link"
+                    href="https://docs.qq.com/sheet/DRnBNSEF1WkZhTGRQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="community-feedback-btn"
+                  >
+                    在线登记 Bug 反馈 ↗
+                  </a>
+                </div>
+              </div>
+              <button
+                id="community-douyin-qr-btn"
+                type="button"
+                class="community-qr-btn"
+                title="点击放大抖音二维码"
+              >
+                <img id="community-douyin-qr" src="./assets/douyin-qr.png" alt="抖音 @Keva 科瓦工作台 二维码" loading="lazy" />
+                <span class="community-qr-label">抖音扫码关注</span>
+                <span class="community-qr-sub">点击放大</span>
+              </button>
+            </article>
+
+            <!-- WeChat Voluntary Appreciation Card -->
+            <article class="community-card community-card-sponsor">
+              <div class="community-card-body">
+                <span class="community-badge community-badge-amber">自愿赞赏 · 支持独立开发</span>
+                <h3>请作者喝杯咖啡</h3>
+                <p class="community-desc">
+                  Keva 由独立开发者业余时间持续打磨。如果它为你省下了处理文档、PDF、表格或证件照的时间，欢迎微信扫码请作者喝杯咖啡。
+                </p>
+                <p class="community-compliance-note">
+                  赞赏纯属自愿鼓励，不与任何功能解锁绑定；赞赏时备注昵称，将定期更新至下方致谢墙。
+                </p>
+              </div>
+              <button
+                id="community-sponsor-qr-btn"
+                type="button"
+                class="community-qr-btn community-qr-btn-amber"
+                title="点击放大微信赞赏码"
+              >
+                <img id="community-sponsor-qr" src="./assets/sponsor-wechat-qr.png" alt="Keva 微信赞赏码" loading="lazy" />
+                <span class="community-qr-label">微信扫码赞赏</span>
+                <span class="community-qr-sub">点击放大</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Sponsor Avatar Wall -->
+          <div class="sponsor-wall-card">
+            <div class="sponsor-wall-head">
+              <div>
+                <h3 class="sponsor-wall-title">赞助致谢墙</h3>
+                <p id="sponsor-wall-sub" class="sponsor-wall-sub">感谢每一位支持 Keva 独立开发的早期同行者</p>
+              </div>
+              <span id="sponsor-wall-count" class="sponsor-wall-count">虚位以待</span>
+            </div>
+            <div id="sponsor-wall-list" class="sponsor-wall-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div id="footer-copyright" class="footer-copy">© 2026 Keva.</div>
+        <div class="footer-links">
+          <a href="#download">下载安装</a>
+          <a href="#changelog">更新日志</a>
+          <a href="#faq">常见问题</a>
+          <a href="#community">抖音 keva.app</a>
+          <a
+            id="footer-feedback"
+            href="https://docs.qq.com/sheet/DRnBNSEF1WkZhTGRQ"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Bug 反馈
+          </a>
+          <a id="footer-email" href="#" class="hidden">联系支持</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js?v=7" defer></script>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "05b89fd153254172af615e486d25e938"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>

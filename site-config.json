@@ -1,0 +1,279 @@
+{
+  "announcement": {
+    "enabled": true,
+    "linkHref": "#community",
+    "linkText": "免费领 1 年授权码",
+    "text": "Keva 科瓦工作台全新升级：新增表格处理工作台、PDF 批注与 OFD 归档、图片标注脱敏，抖音关注私信免费领 1 年内测授权"
+  },
+  "changelog": [
+    {
+      "date": "2026-12-28",
+      "highlights": [
+        "全新品牌升级为 Keva 科瓦工作台，统一全平台原生图标与视觉体系",
+        "新增「表格处理」工作台：支持轻量化表格编辑、样式所见即所得、快捷计算汇总、行列拖拽调序，以及多表合并拆分、清洗与差异对比",
+        "全新升级「PDF 工具」与「图片处理」工作区：支持 PDF/OFD 批注审批、骑缝章水印、敏感信息脱敏、拍纸变扫描与多图批量压缩转换",
+        "优化左侧主菜单分组结构：按文档与图像、桌面与协同、财务中心与系统管理清晰归类，文件暂存收纳至顶部快捷工具栏",
+        "新增官网与应用内赞助致谢墙、抖音关注免费领 1 年内测授权与在线 Bug 反馈入口"
+      ],
+      "version": "v0.1.23"
+    }
+  ],
+  "community": {
+    "bugFeedbackLabel": "Bug 反馈登记表（腾讯文档）",
+    "bugFeedbackUrl": "https://docs.qq.com/sheet/DRnBNSEF1WkZhTGRQ",
+    "douyinHandle": "keva.app",
+    "douyinKeyword": "科瓦",
+    "douyinName": "Keva 科瓦工作台",
+    "douyinQr": "./assets/douyin-qr.png",
+    "sponsorQr": "./assets/sponsor-wechat-qr.png",
+    "sponsorTagline": "请作者喝杯咖啡 (*·ω·)つ☕"
+  },
+  "faq": [
+    {
+      "a": "可以。Keva 离线隐私版移除所有公网云端依赖，文档处理、表格编辑、PDF/OFD、图片脱敏、证件照、财税票据识别、收支账本与本地 AI 均在本机运行，适合对数据保密要求较高的个人与团队。",
+      "q": "Keva 真的可以完全断网使用吗？"
+    },
+    {
+      "a": "原生支持 macOS（Apple Silicon）、Windows 10/11（x64）以及主流 Linux 发行版（Ubuntu / Debian / Fedora / Arch，提供 .deb 与 .AppImage 安装包）。",
+      "q": "支持哪些操作系统？"
+    },
+    {
+      "a": "直接点击本页顶部的对应系统下载按钮，或在本页下载区选择 macOS / Windows / Linux 对应安装包即可。",
+      "q": "如何获取最新版本安装包？"
+    },
+    {
+      "a": "Keva 目前处于内测限免阶段，欢迎扫码关注抖音 @Keva 科瓦工作台（抖音号 keva.app），私信发送「科瓦」即可免费领取 1 年完整离线授权码；使用中遇到任何问题也欢迎在在线 Bug 反馈登记表随时提交。",
+      "q": "如何免费领取 1 年内测授权码或反馈 Bug？"
+    }
+  ],
+  "features": [
+    {
+      "desc": "支持数百页 PDF 纯离线高精度转为可编辑 Word（保留标题层级与表格），内置公文/立项/纪要模板库、智能排版与多页签对照，文档全程不离本机。",
+      "tag": "智能文档",
+      "title": "智能文档与百页 PDF 离线转 Word"
+    },
+    {
+      "desc": "支持 XLSX / XLS / CSV / TSV 轻量化表格编辑、字体颜色与合并单元格所见即所得、快捷计算汇总、拖拽调序，以及多表批量合并拆分、清洗去重与差异对比。",
+      "tag": "表格处理",
+      "title": "轻量化表格编辑与多表批量处理"
+    },
+    {
+      "desc": "支持 PDF 与国标 OFD 阅读、批注审批、透明骑缝章与防截屏水印、密码权限与扁平化归档，以及合并拆分、A4 多合一拼版、无损压缩与多图转 PDF。",
+      "tag": "PDF 工具",
+      "title": "PDF / OFD 批注审批与全能批量工具"
+    },
+    {
+      "desc": "涵盖图片标注与敏感信息脱敏、拍纸变扫描、多图压缩转换、百张人像批量离线抠图换底与 6 寸冲印排版，以及多规则文件批量重命名。",
+      "tag": "图像与效率",
+      "title": "图片脱敏、批量证件照与批量重命名"
+    },
+    {
+      "desc": "覆盖增值税专普票、银行回单、火车票、行程单批量离线识别，支持原件分屏核对、重复发票拦截、申报日历、工资条与本地加密收支隐私账本。",
+      "tag": "财务中心",
+      "title": "财税工作台与收支隐私账本"
+    },
+    {
+      "desc": "内置局域网免装 App 扫码互传与协作群组、顶部快捷截图录屏与悬浮文件暂存、系统体检与全平台硬件检测，以及隐私优先的本机离线 AI 助手。",
+      "tag": "协同与本地 AI",
+      "title": "局域网共享、系统优化与本机 AI"
+    }
+  ],
+  "footer": {
+    "contactEmail": "deskcraft.app@foxmail.com",
+    "copyright": "© 2026 Keva 科瓦工作台. 离线优先桌面效率与本地 AI 工作台。",
+    "githubUrl": ""
+  },
+  "hero": {
+    "badge": "离线优先 · 高隐私轻量桌面工作台",
+    "subtitle": "无需上传云端，告别零散软件与层层会员。集智能文档、表格处理、PDF/OFD 工具、图片脱敏、批量证件照、财税票据核对、局域网共享与本地 AI 于一体，原生支持 macOS、Windows 与 Linux。",
+    "title": "把文档、表格、票据与本地 AI\n装进一个轻量桌面工作台",
+    "trustPoints": [
+      "100% 本地离线运算，合同、表格与财税票据不离本机",
+      "原生轻量架构，低内存占用、即开即用",
+      "macOS / Windows / Linux 全平台原生安装包"
+    ]
+  },
+  "release": {
+    "autoFetchGithubReleases": true,
+    "downloads": {
+      "linux": {
+        "arch": "Ubuntu / Debian (x64)",
+        "fileName": "DeskCraft_0.1.23_amd64.deb",
+        "format": ".deb",
+        "label": "Linux 版",
+        "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR",
+        "size": "32.9 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_amd64.deb"
+      },
+      "macos": {
+        "arch": "Apple Silicon (M1–M4)",
+        "fileName": "DeskCraft_0.1.23_aarch64.dmg",
+        "format": ".dmg",
+        "label": "macOS 版",
+        "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
+        "size": "30.0 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_aarch64.dmg"
+      },
+      "windows": {
+        "arch": "Windows 10 / 11 (x64)",
+        "fileName": "DeskCraft_0.1.23_x64-setup.exe",
+        "format": ".exe",
+        "label": "Windows 版",
+        "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
+        "size": "23.7 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v0.1.23/DeskCraft_0.1.23_x64-setup.exe"
+      }
+    },
+    "releaseDate": "2026-12-28",
+    "releasePageUrl": "#download",
+    "version": "0.1.23"
+  },
+  "repo": "luguicheng/deskcraft-releases",
+  "showcase": [
+    {
+      "badge": "百页 PDF 转 Word",
+      "desc": "支持数百页长篇 PDF 纯离线高精度转为可编辑 Word (.docx)，自动保留标题层级与表格；内置专业公文/立项模板库、待填项定位与多页签对照，隐私文件绝不上传云端。",
+      "highlights": [
+        "数百页 PDF 离线高精度转 Word",
+        "公文 / 立项模板库与智能排版",
+        "自动同步 .docx 与导出 PDF"
+      ],
+      "id": "docs",
+      "image": "./screenshots/docs.png?v=2",
+      "label": "智能文档",
+      "title": "智能文档工作台 · 百页 PDF 离线转 Word 与排版"
+    },
+    {
+      "badge": "批注审批 · OFD",
+      "desc": "支持 PDF 与国标 OFD 阅读、批注审批、透明骑缝章与防截屏水印、密码权限扁平化归档，并集成合并拆分、A4 二/四合一拼版与无损压缩。",
+      "highlights": [
+        "PDF / OFD 批注审批与骑缝章水印",
+        "128-bit 加密与防篡改扁平化归档",
+        "合并 / 拆分 / A4 拼版与无损压缩"
+      ],
+      "id": "pdf",
+      "image": "./screenshots/pdf.png?v=2",
+      "label": "PDF 工具",
+      "title": "PDF 全能工具箱 · 批注审批、骑缝章与批量处理"
+    },
+    {
+      "badge": "轻量化编辑 · 批量处理",
+      "desc": "支持 XLSX / XLS / CSV / TSV 所见即所得样式预览与轻量化编辑、快捷计算与汇总行、行列拖拽调序，以及多表合并拆分、清洗去重、差异对比与统计图表。",
+      "highlights": [
+        "轻量化编辑与快捷计算汇总公式",
+        "所见即所得样式与行列拖拽调序",
+        "多表批量合并、拆分、清洗与对比"
+      ],
+      "id": "excel",
+      "image": "./screenshots/excel.png?v=2",
+      "label": "表格处理",
+      "title": "表格处理工作台 · 轻量化编辑与多表批量清洗合并"
+    },
+    {
+      "badge": "标注脱敏 · 修图",
+      "desc": "支持 JPG / PNG / WebP / HEIC 单图精修标注、隐私信息打码脱敏、拍纸变扫描与多图批量压缩转换，剪贴板粘贴即刻处理。",
+      "highlights": [
+        "精修标注与敏感信息打码脱敏",
+        "拍纸变扫描与画质增强",
+        "多图批量格式转换与无损压缩"
+      ],
+      "id": "image",
+      "image": "./screenshots/image.png?v=2",
+      "label": "图片处理",
+      "title": "图片处理工坊 · 标注脱敏、拍纸扫描与批量压缩"
+    },
+    {
+      "badge": "百张批量离线",
+      "desc": "支持单张精修与上百张人像批量离线抠图换底（红/蓝/白及渐变底）、一寸/二寸/考公/护照等标准尺寸裁剪、合规自检与 6 寸/A4 冲印排版，人脸照片绝不上传云端。",
+      "highlights": [
+        "离线 AI 抠图换底与百张整组制证",
+        "一寸 / 二寸 / 考公 / 护照多规格裁剪",
+        "合规自检与 6 寸 / A4 冲印排版"
+      ],
+      "id": "idphoto",
+      "image": "./screenshots/idphoto.png?v=2",
+      "label": "证件照",
+      "title": "智能证件照 · 百张批量离线换底与冲印排版"
+    },
+    {
+      "badge": "离线财税",
+      "desc": "覆盖增值税专普票、银行回单、火车票与行程单批量离线识别，集成票据库、申报日历、合规报销、流水对账、进销项税负、回单拆分、工资条与应收应付。",
+      "highlights": [
+        "OFD / PDF / 图片发票批量离线识别查重",
+        "原件分屏核对、A4 拼版与导出明细",
+        "内置收支隐私账本与本地加密保险箱"
+      ],
+      "id": "finance",
+      "image": "./screenshots/finance.png?v=2",
+      "label": "财税工作台",
+      "title": "财税工作台 · 票据查重核对与多场景财务协作"
+    },
+    {
+      "badge": "局域网极速",
+      "desc": "同一局域网下手机/电脑免安装浏览器扫码即传，支持本机共享文件夹协同、协同群组权限隔离与点对点免压缩极速快传。",
+      "highlights": [
+        "手机扫码免装 App 访问共享目录",
+        "点对点免压缩极速大文件快传",
+        "协同群组隔离保障团队共享边界"
+      ],
+      "id": "lansend",
+      "image": "./screenshots/lansend.png?v=2",
+      "label": "局域网共享",
+      "title": "局域网共享 · 共享文件夹协同与点对点快传"
+    },
+    {
+      "badge": "安全释放",
+      "desc": "综合系统健康度评分，安全扫描白名单开发缓存、下载目录与遗留大体积安装包，支持清理前逐项核对与定时防休眠。",
+      "highlights": [
+        "0–100 系统健康度实时评估",
+        "白名单缓存与大文件安全扫描释放",
+        "持续与定时防休眠管理"
+      ],
+      "id": "sysguard-smart",
+      "image": "./screenshots/sysguard-smart.png?v=2",
+      "label": "系统优化",
+      "title": "系统优化 · 智能体检与安全清理"
+    },
+    {
+      "badge": "三端硬件检测",
+      "desc": "全面检测设备型号、处理器核心主频、物理内存、显卡与显示器分辨率、存储卷及电池健康循环，支持快速复制标准硬件配置单。",
+      "highlights": [
+        "CPU / 内存 / 显卡 / 显示器全检",
+        "跨平台本机硬件信息精确识别",
+        "快速复制标准硬件配置单"
+      ],
+      "id": "sysguard-hardware",
+      "image": "./screenshots/sysguard-hardware.png?v=2",
+      "label": "硬件检测",
+      "title": "全平台硬件检测 · 导出标准硬件配置单"
+    }
+  ],
+  "siteName": "Keva 科瓦工作台",
+  "siteUrl": "https://deskcraft-releases.pages.dev/",
+  "sponsors": [
+    {
+      "avatar": "./assets/sponsors/sponsor-linwan.svg",
+      "badge": "早期支持者",
+      "date": "2026-12-26",
+      "id": "sp-001",
+      "name": "林晚",
+      "note": "百页 PDF 转 Word 省了好多会员费，支持独立开发！"
+    },
+    {
+      "avatar": "./assets/sponsors/sponsor-chenmo.svg",
+      "badge": "咖啡赞助",
+      "date": "2026-12-27",
+      "id": "sp-002",
+      "name": "陈默",
+      "note": "表格合并清洗和离线发票识别太实用了，请喝杯美式 ☕"
+    },
+    {
+      "avatar": "./assets/sponsors/sponsor-suhe.svg",
+      "badge": "热心内测",
+      "date": "2026-12-28",
+      "id": "sp-003",
+      "name": "苏禾",
+      "note": "纯离线不传云端用着安心，期待越做越好！"
+    }
+  ]
+}

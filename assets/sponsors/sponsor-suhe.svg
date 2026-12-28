@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#C7D2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#bg3)"/>
+  <!-- Shoulders -->
+  <path d="M22 118C26 92 42 82 60 82C78 82 94 92 98 118" fill="#4F46E5"/>
+  <circle cx="60" cy="91" r="8" fill="#EEF2FF"/>
+  <!-- Neck -->
+  <rect x="52" y="69" width="16" height="16" rx="7" fill="#FCD5B5"/>
+  <!-- Hair bun + back -->
+  <circle cx="60" cy="22" r="11" fill="#3B2F2F"/>
+  <path d="M35 53C35 34 46 25 60 25C74 25 85 34 85 53C85 64 81 71 76 74H44C39 71 35 64 35 53Z" fill="#3B2F2F"/>
+  <!-- Face -->
+  <ellipse cx="60" cy="55" rx="21.5" ry="23" fill="#FDE2CA"/>
+  <!-- Soft parted bangs -->
+  <path d="M38 50C40 36 50 30 60 32C54 38 46 43 38 50Z" fill="#3B2F2F"/>
+  <path d="M82 50C80 36 70 30 60 32C66 38 74 43 82 50Z" fill="#3B2F2F"/>
+  <!-- Happy eyes -->
+  <path d="M47 55C49 52.5 53 52.5 55 55" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M65 55C67 52.5 71 52.5 73 55" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Blush -->
+  <ellipse cx="45" cy="61" rx="3.8" ry="2" fill="#FDA4AF" opacity="0.6"/>
+  <ellipse cx="75" cy="61" rx="3.8" ry="2" fill="#FDA4AF" opacity="0.6"/>
+  <!-- Smile -->
+  <path d="M55 64.5C57.5 67.5 62.5 67.5 65 64.5" stroke="#9A3412" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

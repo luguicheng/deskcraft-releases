@@ -120,7 +120,7 @@
         "format": ".exe",
         "label": "Windows 版",
         "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
-        "size": "25.8 MB",
+        "size": "26.1 MB",
         "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_x64-setup.exe"
       }
     },

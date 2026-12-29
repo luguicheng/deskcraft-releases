@@ -301,13 +301,20 @@ jobs:
           $mp4Info = if ($savedMp4) { "$($savedMp4.Name) ($([Math]::Round($savedMp4.Length / 1KB, 1)) KB)" } else { "NONE" }
           $ffmpegAfterStop = @(Get-Process -Name "ffmpeg" -ErrorAction SilentlyContinue).Count
 
-          # 6. Verify Win32 Job Object (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`): start fullscreen recording, HARD-KILL Keva -> 0 orphan ffmpeg!
+          # 6. Verify Space selects full-screen WITH confirm bar still visible, Enter starts recording, `Keva Record Frame` + `Keva Record HUD` appear, and Win32 Job Object kills ffmpeg on hard-kill!
           [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd)
           Start-Sleep -Milliseconds 350
           [System.Windows.Forms.SendKeys]::SendWait("%r")
           Start-Sleep -Seconds 2
           [System.Windows.Forms.SendKeys]::SendWait(" ")
+          Start-Sleep -Milliseconds 800
+          $ffmpegAfterSpace = @(Get-Process -Name "ffmpeg" -ErrorAction SilentlyContinue).Count
+          Save-Screen (Join-Path $outDir "04c_windows_record_fullscreen_confirm.png")
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
           Start-Sleep -Seconds 2
+          $frameHwnd = [WinSmokeUtil]::FindWindowByTitle([uint32]$proc.Id, "Record Frame")
+          $frameVisible = ($frameHwnd -ne [IntPtr]::Zero) -and [WinSmokeUtil]::IsWindowVisible($frameHwnd)
+          $frameClickThrough = ($frameHwnd -ne [IntPtr]::Zero) -and (-not [WinSmokeUtil]::IsWindowEnabled($frameHwnd))
           $ffmpegBeforeHardKill = @(Get-Process -Name "ffmpeg" -ErrorAction SilentlyContinue).Count
           $stillAliveBeforeKill = -not $proc.HasExited
           Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
@@ -333,6 +340,8 @@ jobs:
           - Live Recording HUD Visible (expected True): **$hudVisible** (`$($hudRect.Left),$($hudRect.Top) ${hudW}x${hudH}`)
           - Live Record Annotate Exists: **$annExists** | Kernel Click-Through (IsWindowEnabled=False): **$annClickThrough**
           - Recorded Desktop MP4 Saved After Stop: **$mp4Info** | FFmpeg After Stop (expected 0): **$ffmpegAfterStop**
+          - Record Full-Screen Switch Guard — FFmpeg After Space (expected 0): **$ffmpegAfterSpace**
+          - Live Record Boundary Frame Visible (expected True): **$frameVisible** | Click-Through (IsWindowEnabled=False): **$frameClickThrough**
           - Win32 Job Object Hard-Kill Guard — FFmpeg Before Kill: **$ffmpegBeforeHardKill** -> After Force-Killing Keva (expected 0): **$ffmpegAfterHardKill**
           - Final Desktop PNG Size: **$([Math]::Round($finalSize / 1KB, 1)) KB** (black-screen guard > 25 KB)
           "@
@@ -346,6 +355,9 @@ jobs:
           if ($altLSize -lt 25000) { throw "Alt+L scroll selector appears black/blank ($altLSize bytes)!" }
           if (-not $scrollHudVisible) { throw "Scroll capture floating HUD was NOT visible!" }
           if ($ffmpegBeforeConfirm -gt 0) { throw "FFmpeg started prematurely BEFORE clicking Start Record confirm bar!" }
+          if ($ffmpegAfterSpace -gt 0) { throw "Switching to full-screen record mode via Space prematurely started ffmpeg instead of keeping confirm bar!" }
+          if (-not $frameVisible) { throw "Live recording boundary frame (record-frame) was NOT visible!" }
+          if (-not $frameClickThrough) { throw "Live recording boundary frame (record-frame) is NOT click-through!" }
           if ($desktopMp4BeforeConfirm -gt 0) { throw "MP4 appeared on Desktop prematurely BEFORE starting recording!" }
           if ($desktopMp4DuringRec -gt 0) { throw "Unfinished MP4 appeared on Desktop during recording (should stage in TEMP)!" }
           if ($altRSize -lt 25000) { throw "Alt+R record confirm bar appears black/blank ($altRSize bytes)!" }

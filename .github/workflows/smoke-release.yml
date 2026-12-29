@@ -1,6 +1,9 @@
 name: Keva Cloud Real-OS GUI Smoke Test (Public Free)
 
 on:
+  push:
+    tags:
+      - "smoke-*"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -24,7 +27,7 @@ permissions:
 jobs:
   windows-gui-smoke:
     name: Windows x64 Real GUI Smoke Test
-    if: inputs.platform == 'both' || inputs.platform == 'windows'
+    if: github.event_name == 'push' || inputs.platform == 'both' || inputs.platform == 'windows'
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -32,7 +35,7 @@ jobs:
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
+          TAG: ${{ inputs.release_tag || 'v1.0.0-win-test' }}
           REPO: ${{ github.repository }}
         run: |
           $ErrorActionPreference = "Stop"
@@ -195,6 +198,7 @@ jobs:
           - Max Stray Console Windows Detected (expected 0): **$maxStrayConsoles**
           "@
           $report | Out-File -FilePath (Join-Path $outDir "smoke_report.md") -Encoding utf8
+          $report | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           Write-Host $report
 
           try { $proc.CloseMainWindow() | Out-Null; Start-Sleep -Seconds 1 } catch {}

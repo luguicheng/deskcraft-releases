@@ -188,11 +188,24 @@ jobs:
           Start-Sleep -Seconds 2
           [void][WinSmokeUtil]::SetCursorPos(($rect.Left + [int]($winW / 2)), ($rect.Top + [int]($winH / 2)))
           Start-Sleep -Milliseconds 600
-          Save-Screen (Join-Path $outDir "03_windows_alt_s_selector.png")
+          $altSPath = Join-Path $outDir "03_windows_alt_s_selector.png"
+          Save-Screen $altSPath
           [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
           Start-Sleep -Seconds 1
 
-          # 5. Trigger Alt+R record selector (2nd reuse of capture-select window -> verify NO black screen & NO settings modal!)
+          # 4.5. Trigger Alt+L scroll capture selector (verify ZERO black screen after previous screenshot!)
+          [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd)
+          Start-Sleep -Milliseconds 350
+          [System.Windows.Forms.SendKeys]::SendWait("%l")
+          Start-Sleep -Seconds 2
+          [void][WinSmokeUtil]::SetCursorPos(($rect.Left + [int]($winW / 2)), ($rect.Top + [int]($winH / 2)))
+          Start-Sleep -Milliseconds 600
+          $altLPath = Join-Path $outDir "03b_windows_alt_l_scroll_selector.png"
+          Save-Screen $altLPath
+          [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep -Seconds 1
+
+          # 5. Trigger Alt+R record selector (3rd selector open -> verify NO black screen, NO settings modal, single-line bar!)
           [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd)
           Start-Sleep -Milliseconds 350
           [System.Windows.Forms.SendKeys]::SendWait("%r")
@@ -206,6 +219,7 @@ jobs:
           $finalPath = Join-Path $outDir "05_windows_final.png"
           Save-Screen $finalPath
 
+          $altLSize = (Get-Item $altLPath).Length
           $altRSize = (Get-Item $altRPath).Length
           $finalSize = (Get-Item $finalPath).Length
           $stillAlive = -not $proc.HasExited
@@ -218,6 +232,7 @@ jobs:
           - Process Alive After All Actions: **$stillAlive**
           - Redundant Native Win32 Menu Bar (expected False): **$hasNativeMenu**
           - Max Stray Console Windows Detected (expected 0): **$maxStrayConsoles**
+          - Alt+L Scroll Selector PNG Size: **$([Math]::Round($altLSize / 1KB, 1)) KB** (black-screen guard > 25 KB)
           - Alt+R Record Selector PNG Size: **$([Math]::Round($altRSize / 1KB, 1)) KB** (black-screen guard > 25 KB)
           - Final Desktop PNG Size: **$([Math]::Round($finalSize / 1KB, 1)) KB** (black-screen guard > 25 KB)
           "@
@@ -231,6 +246,7 @@ jobs:
           if (-not $stillAlive) { throw "Keva exited unexpectedly during smoke test" }
           if ($hasNativeMenu) { throw "Unexpected native Win32 menu bar detected!" }
           if ($maxStrayConsoles -gt 0) { throw "Detected $maxStrayConsoles stray console window(s)!" }
+          if ($altLSize -lt 25000) { throw "Alt+L scroll selector appears black/blank ($altLSize bytes)!" }
           if ($altRSize -lt 25000) { throw "Alt+R record selector appears black/blank ($altRSize bytes)!" }
           if ($finalSize -lt 25000) { throw "Screen after Esc appears black/stuck ($finalSize bytes)!" }
 

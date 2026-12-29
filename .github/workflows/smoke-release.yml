@@ -247,6 +247,9 @@ jobs:
           Start-Sleep -Milliseconds 1600
           $scrollHudHwnd = [WinSmokeUtil]::FindWindowByTitle([uint32]$proc.Id, "Scroll HUD")
           $scrollHudVisible = ($scrollHudHwnd -ne [IntPtr]::Zero) -and [WinSmokeUtil]::IsWindowVisible($scrollHudHwnd)
+          $scrollFrameHwnd = [WinSmokeUtil]::FindWindowByTitle([uint32]$proc.Id, "Scroll Frame")
+          $scrollFrameVisible = ($scrollFrameHwnd -ne [IntPtr]::Zero) -and [WinSmokeUtil]::IsWindowVisible($scrollFrameHwnd)
+          $scrollFrameClickThrough = ($scrollFrameHwnd -ne [IntPtr]::Zero) -and (-not [WinSmokeUtil]::IsWindowEnabled($scrollFrameHwnd))
           $scrollHudRect = New-Object WinSmokeUtil+RECT
           if ($scrollHudHwnd -ne [IntPtr]::Zero) { [void][WinSmokeUtil]::GetWindowRect($scrollHudHwnd, [ref]$scrollHudRect) }
           Save-Screen (Join-Path $outDir "03c_windows_scroll_hud.png")
@@ -342,6 +345,7 @@ jobs:
           - Max Stray Console Windows Detected (expected 0): **$maxStrayConsoles**
           - Alt+L Scroll Selector PNG Size: **$([Math]::Round($altLSize / 1KB, 1)) KB** (black-screen guard > 25 KB)
           - Scroll Capture Floating HUD Visible (expected True): **$scrollHudVisible** (`$($scrollHudRect.Left),$($scrollHudRect.Top)`)
+          - Scroll Capture Boundary Frame Visible (expected True): **$scrollFrameVisible** | Click-Through (IsWindowEnabled=False): **$scrollFrameClickThrough**
           - Record Confirm Bar Guard — FFmpeg Before Confirm (expected 0): **$ffmpegBeforeConfirm** | Desktop MP4 Before Confirm (expected 0): **$desktopMp4BeforeConfirm**
           - Record Temp Staging Guard — FFmpeg During Rec (expected >=1): **$ffmpegDuringRec** | Desktop MP4 During Rec (expected 0): **$desktopMp4DuringRec**
           - Live Recording HUD Visible (expected True): **$hudVisible** (`$($hudRect.Left),$($hudRect.Top) ${hudW}x${hudH}`)
@@ -361,6 +365,7 @@ jobs:
           if ($maxStrayConsoles -gt 0) { throw "Detected $maxStrayConsoles stray console window(s)!" }
           if ($altLSize -lt 25000) { throw "Alt+L scroll selector appears black/blank ($altLSize bytes)!" }
           if (-not $scrollHudVisible) { throw "Scroll capture floating HUD was NOT visible!" }
+          if (-not $scrollFrameVisible -or -not $scrollFrameClickThrough) { throw "Scroll capture hollow boundary frame (scroll-frame) was NOT visible/click-through!" }
           if ($ffmpegBeforeConfirm -gt 0) { throw "FFmpeg started prematurely BEFORE clicking Start Record confirm bar!" }
           if ($ffmpegAfterSpace -gt 0) { throw "Switching to full-screen record mode via Space prematurely started ffmpeg instead of keeping confirm bar!" }
           if (-not $frameVisible) { throw "Live recording boundary frame (record-frame) was NOT visible!" }

@@ -1,0 +1,295 @@
+name: Keva Cloud Real-OS GUI Smoke Test (Public Free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release Tag（例如 v1.0.0-win-test 或 v1.0.0；留空自动取最新 Release）"
+        required: false
+        default: ""
+        type: string
+      platform:
+        description: "测试平台"
+        required: true
+        default: "windows"
+        type: choice
+        options:
+          - windows
+          - linux
+          - both
+
+permissions:
+  contents: read
+
+jobs:
+  windows-gui-smoke:
+    name: Windows x64 Real GUI Smoke Test
+    if: inputs.platform == 'both' || inputs.platform == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download Windows installer from Release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\release_dl" | Out-Null
+          if ([string]::IsNullOrWhiteSpace($env:TAG)) {
+            gh release download --repo "$env:REPO" --pattern "*setup.exe" --dir "$env:RUNNER_TEMP\release_dl"
+          } else {
+            gh release download "$env:TAG" --repo "$env:REPO" --pattern "*setup.exe" --dir "$env:RUNNER_TEMP\release_dl"
+          }
+          Get-ChildItem "$env:RUNNER_TEMP\release_dl"
+
+      - name: Install, launch Keva on real Windows x64 & capture verification screenshots
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $outDir = Join-Path $PWD "smoke_artifacts_windows"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          $setup = Get-ChildItem "$env:RUNNER_TEMP\release_dl\*setup.exe" | Select-Object -First 1
+          if (-not $setup) { throw "No *setup.exe found in release download" }
+          Write-Host "Installing $($setup.FullName) silently..."
+          Start-Process -FilePath $setup.FullName -ArgumentList "/S" -Wait
+
+          $exePath = $null
+          $searchRoots = @(
+            "$env:LOCALAPPDATA\Keva",
+            "$env:LOCALAPPDATA\Programs\Keva",
+            "$env:LOCALAPPDATA\DeskCraft",
+            "$env:ProgramFiles\Keva"
+          )
+          foreach ($r in $searchRoots) {
+            if (Test-Path $r) {
+              $found = Get-ChildItem -Path $r -Filter "*.exe" -Recurse -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -notmatch "uninstall" } | Select-Object -First 1
+              if ($found) { $exePath = $found.FullName; break }
+            }
+          }
+          if (-not $exePath -or -not (Test-Path $exePath)) {
+            throw "Could not locate installed Keva executable"
+          }
+          Write-Host "Installed executable: $exePath"
+
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class WinSmokeUtil {
+            [DllImport("user32.dll")] public static extern IntPtr GetMenu(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int X, int Y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint dwFlags, int dx, int dy, uint dwData, UIntPtr dwExtraInfo);
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+          }
+          "@
+
+          function Save-Screen([string]$path) {
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap($bounds.Width, $bounds.Height)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose()
+            $bmp.Dispose()
+          }
+
+          function Click-At([int]$x, [int]$y) {
+            [void][WinSmokeUtil]::SetCursorPos($x, $y)
+            Start-Sleep -Milliseconds 120
+            [WinSmokeUtil]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
+            Start-Sleep -Milliseconds 40
+            [WinSmokeUtil]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+          }
+
+          $installerIcon = [System.Drawing.Icon]::ExtractAssociatedIcon($setup.FullName)
+          $hasInstallerIcon = ($null -ne $installerIcon)
+          if ($installerIcon) {
+            $installerIcon.ToBitmap().Save((Join-Path $outDir "00_installer_icon.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+            $installerIcon.Dispose()
+          }
+
+          $beforeConsoles = @(Get-Process -Name "cmd","powershell","pwsh","WindowsTerminal" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }).Id
+
+          $proc = Start-Process -FilePath $exePath -PassThru
+          $mainHwnd = [IntPtr]::Zero
+          for ($i = 0; $i -lt 40; $i++) {
+            Start-Sleep -Milliseconds 500
+            if ($proc.HasExited) { throw "Keva exited prematurely with code $($proc.ExitCode)" }
+            $proc.Refresh()
+            if ($proc.MainWindowHandle -ne [IntPtr]::Zero) {
+              $mainHwnd = $proc.MainWindowHandle
+              break
+            }
+          }
+          Start-Sleep -Seconds 6
+          if ($proc.HasExited) { throw "Keva crashed during startup (exit code $($proc.ExitCode))" }
+
+          $rect = New-Object WinSmokeUtil+RECT
+          if ($mainHwnd -ne [IntPtr]::Zero) {
+            [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd)
+            [void][WinSmokeUtil]::GetWindowRect($mainHwnd, [ref]$rect)
+          }
+          $winW = $rect.Right - $rect.Left
+          $winH = $rect.Bottom - $rect.Top
+
+          # 1. Startup screenshot
+          Save-Screen (Join-Path $outDir "01_windows_startup.png")
+
+          # 2. Check NO native Win32 menu bar attached
+          $menuHandle = if ($mainHwnd -ne [IntPtr]::Zero) { [WinSmokeUtil]::GetMenu($mainHwnd) } else { [IntPtr]::Zero }
+          $hasNativeMenu = ($menuHandle -ne [IntPtr]::Zero)
+
+          # 3. Click bottom-left Settings item & monitor for any stray console flash
+          $maxStrayConsoles = 0
+          if ($winW -gt 300 -and $winH -gt 300) {
+            Click-At ($rect.Left + 75) ($rect.Bottom - 26)
+            for ($k = 0; $k -lt 8; $k++) {
+              Start-Sleep -Milliseconds 250
+              $stray = @(Get-Process -Name "cmd","powershell","pwsh","WindowsTerminal" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and ($beforeConsoles -notcontains $_.Id) })
+              if ($stray.Count -gt $maxStrayConsoles) { $maxStrayConsoles = $stray.Count }
+            }
+          }
+          Save-Screen (Join-Path $outDir "02_windows_after_settings_click.png")
+          [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep -Milliseconds 600
+
+          # 4. Trigger Alt+S frozen-screen capture selector + move cursor over Keva window center
+          if ($mainHwnd -ne [IntPtr]::Zero) { [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd) }
+          Start-Sleep -Milliseconds 300
+          [System.Windows.Forms.SendKeys]::SendWait("%s")
+          Start-Sleep -Seconds 2
+          if ($winW -gt 200) {
+            [void][WinSmokeUtil]::SetCursorPos(($rect.Left + [int]($winW / 2)), ($rect.Top + [int]($winH / 2)))
+            Start-Sleep -Milliseconds 500
+          }
+          Save-Screen (Join-Path $outDir "03_windows_alt_s_selector.png")
+          [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep -Seconds 1
+
+          # 5. Trigger Alt+R record selector (verify NO settings modal popup!)
+          if ($mainHwnd -ne [IntPtr]::Zero) { [void][WinSmokeUtil]::SetForegroundWindow($mainHwnd) }
+          Start-Sleep -Milliseconds 300
+          [System.Windows.Forms.SendKeys]::SendWait("%r")
+          Start-Sleep -Seconds 2
+          Save-Screen (Join-Path $outDir "04_windows_alt_r_record_selector.png")
+          [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+          Start-Sleep -Seconds 1
+          Save-Screen (Join-Path $outDir "05_windows_final.png")
+
+          $stillAlive = -not $proc.HasExited
+          $report = @"
+          # Windows x64 Real-OS Cloud GUI Smoke Report
+          - Installer: ``$($setup.Name)`` ($([Math]::Round($setup.Length / 1MB, 2)) MB)
+          - Installed Exe: ``$exePath``
+          - Installer Icon Extracted: **$hasInstallerIcon**
+          - Main HWND: ``$mainHwnd`` (${winW}x${winH})
+          - Process Alive After All Actions: **$stillAlive**
+          - Redundant Native Win32 Menu Bar (expected False): **$hasNativeMenu**
+          - Max Stray Console Windows Detected (expected 0): **$maxStrayConsoles**
+          "@
+          $report | Out-File -FilePath (Join-Path $outDir "smoke_report.md") -Encoding utf8
+          Write-Host $report
+
+          try { $proc.CloseMainWindow() | Out-Null; Start-Sleep -Seconds 1 } catch {}
+          if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+
+          if (-not $stillAlive) { throw "Keva exited unexpectedly during smoke test" }
+          if ($hasNativeMenu) { throw "Unexpected native Win32 menu bar detected!" }
+          if ($maxStrayConsoles -gt 0) { throw "Detected $maxStrayConsoles stray console window(s)!" }
+
+      - name: Upload Windows smoke screenshots & report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-gui-smoke-report
+          path: smoke_artifacts_windows/
+          retention-days: 14
+
+  linux-gui-smoke:
+    name: Linux x64 Real GUI Smoke Test (Xvfb)
+    if: inputs.platform == 'both' || inputs.platform == 'linux'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - name: Install Linux desktop runtime & capture tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb openbox scrot xdotool wmctrl libwebkit2gtk-4.1-0 libayatana-appindicator3-1 poppler-utils
+
+      - name: Download & install Linux .deb from Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release_dl"
+          if [ -z "$TAG" ]; then
+            gh release download --repo "$REPO" --pattern "*.deb" --dir "$RUNNER_TEMP/release_dl"
+          else
+            gh release download "$TAG" --repo "$REPO" --pattern "*.deb" --dir "$RUNNER_TEMP/release_dl"
+          fi
+          DEB=$(ls "$RUNNER_TEMP/release_dl"/*.deb | head -n 1)
+          sudo apt-get install -y "$DEB"
+
+      - name: Launch Keva inside Xvfb + Openbox & capture screenshots
+        run: |
+          set -euo pipefail
+          OUT_DIR="$PWD/smoke_artifacts_linux"
+          mkdir -p "$OUT_DIR"
+
+          APP_BIN="$(command -v deskcraft-app || command -v keva || echo /usr/bin/deskcraft-app)"
+          test -x "$APP_BIN"
+
+          Xvfb :99 -screen 0 1440x900x24 -ac &
+          XVFB_PID=$!
+          sleep 1
+          export DISPLAY=:99
+          openbox &
+          OB_PID=$!
+          sleep 1
+
+          WEBKIT_DISABLE_COMPOSITING_MODE=1 "$APP_BIN" >"$OUT_DIR/app_stdout.log" 2>"$OUT_DIR/app_stderr.log" &
+          APP_PID=$!
+          sleep 8
+
+          ALIVE=true
+          if ! kill -0 "$APP_PID" 2>/dev/null; then ALIVE=false; fi
+
+          scrot "$OUT_DIR/01_linux_startup.png" || true
+          WIN_LIST=$(xdotool search --onlyvisible --name "Keva|DeskCraft" 2>/dev/null || true)
+
+          xdotool key alt+s || true
+          sleep 2
+          scrot "$OUT_DIR/02_linux_alt_s_selector.png" || true
+
+          xdotool key Escape || true
+          sleep 1
+          scrot "$OUT_DIR/03_linux_after_esc.png" || true
+
+          if ! kill -0 "$APP_PID" 2>/dev/null; then ALIVE=false; fi
+
+          cat >"$OUT_DIR/smoke_report.md" <<EOF
+          # Linux x64 (Ubuntu 22.04 Xvfb) Real-OS Cloud GUI Smoke Report
+          - Binary: \`$APP_BIN\`
+          - Process Alive After Smoke: **$ALIVE**
+          - Visible Window IDs: \`${WIN_LIST:-none}\`
+          EOF
+          cat "$OUT_DIR/smoke_report.md"
+
+          kill "$APP_PID" "$OB_PID" "$XVFB_PID" 2>/dev/null || true
+          test "$ALIVE" = "true"
+
+      - name: Upload Linux smoke screenshots & report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-gui-smoke-report
+          path: smoke_artifacts_linux/
+          retention-days: 14

@@ -250,7 +250,11 @@ jobs:
           $scrollHudRect = New-Object WinSmokeUtil+RECT
           if ($scrollHudHwnd -ne [IntPtr]::Zero) { [void][WinSmokeUtil]::GetWindowRect($scrollHudHwnd, [ref]$scrollHudRect) }
           Save-Screen (Join-Path $outDir "03c_windows_scroll_hud.png")
-          # Cancel scroll capture cleanly via Esc so we proceed to Record test
+          # Cancel scroll capture cleanly by clicking the real X button on `Keva Scroll HUD` (+ Esc fallback)
+          if ($scrollHudVisible -and ($scrollHudRect.Right - $scrollHudRect.Left) -gt 100) {
+            Click-At ($scrollHudRect.Right - 42) ([int](($scrollHudRect.Top + $scrollHudRect.Bottom) / 2))
+            Start-Sleep -Milliseconds 600
+          }
           [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
           Start-Sleep -Seconds 1
 

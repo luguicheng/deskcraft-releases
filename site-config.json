@@ -7,7 +7,7 @@
   },
   "changelog": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-31",
       "highlights": [
         "全新品牌升级为 Keva 科瓦工作台，统一全平台原生图标与视觉体系",
         "新增「表格处理」工作台：支持轻量化表格编辑、样式所见即所得、快捷计算汇总、行列拖拽调序，以及多表合并拆分、清洗与差异对比",
@@ -98,33 +98,33 @@
     "downloads": {
       "linux": {
         "arch": "Ubuntu / Debian (x64)",
-        "fileName": "Keva_1.0.0_1229-2214_cda63eb4_amd64.deb",
+        "fileName": "Keva_1.0.0_1231-1402_b8414995_amd64.deb",
         "format": ".deb",
         "label": "Linux 版",
         "note": "支持 Wayland 与 X11，兼容 Poppler PDF 与 Tesseract OCR",
-        "size": "36.2 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1229-2214_cda63eb4_amd64.deb"
+        "size": "36.3 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1231-1402_b8414995_amd64.deb"
       },
       "macos": {
         "arch": "Apple Silicon (M1–M4)",
-        "fileName": "Keva_1.0.0_1229-2214_cda63eb4_aarch64.dmg",
+        "fileName": "Keva_1.0.0_1231-1402_b8414995_aarch64.dmg",
         "format": ".dmg",
         "label": "macOS 版",
         "note": "支持 macOS 13+，内建原生 Apple Vision OCR 与 MLX 加速",
         "size": "35.3 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1229-2214_cda63eb4_aarch64.dmg"
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1231-1402_b8414995_aarch64.dmg"
       },
       "windows": {
         "arch": "Windows 10 / 11 (x64)",
-        "fileName": "Keva_1.0.0_1229-2214_cda63eb4_x64-setup.exe",
+        "fileName": "Keva_1.0.0_1231-1402_b8414995_x64-setup.exe",
         "format": ".exe",
         "label": "Windows 版",
         "note": "支持 Windows 10/11，内建 WinRT OCR 与本地 Ollama 加速",
-        "size": "26.0 MB",
-        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1229-2214_cda63eb4_x64-setup.exe"
+        "size": "26.2 MB",
+        "url": "https://github.com/luguicheng/deskcraft-releases/releases/download/v1.0.0/Keva_1.0.0_1231-1402_b8414995_x64-setup.exe"
       }
     },
-    "releaseDate": "2026-12-29",
+    "releaseDate": "2026-12-31",
     "releasePageUrl": "#download",
     "version": "1.0.0"
   },
